@@ -56,13 +56,16 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 (function(){
 var ALPHA='23456789ABCDEFGHJKMNPQRSTUVWXYZ';
 function sig(code){var h=2166136261;var s='ecg-secret|'+code;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}var o='';for(var j=0;j<8;j++){o+=ALPHA[h%ALPHA.length];h=Math.floor(h/ALPHA.length)+Math.imul(h,31)>>>0}return o}
-var BASE='https://voucher.ecg.example/v/';
+var BASE='https://mrdivein.github.io/voucher-demo/v.html?c=';
 var V=[
  {code:'K7QM-4XPD-9TWA',brand:'GUESS',offer:'20% off one GUESS frame'},
  {code:'R2HN-8CVB-5LEY',brand:'GUESS',offer:'20% off one GUESS frame'},
- {code:'T9ZF-3MJU-6KRC',brand:'Timberland',offer:'15% off one Timberland frame'}
+ {code:'T9ZF-3MJU-6KRC',brand:'Timberland',offer:'15% off one Timberland frame'},
+ {code:'M4DX-7NHB-2VQS',brand:'GUESS',offer:'20% off one GUESS frame'},
+ {code:'F8JW-5TCK-3GPE',brand:'Timberland',offer:'15% off one Timberland frame'},
+ {code:'Y3LA-9RZM-6BUN',brand:'Timberland',offer:'15% off one Timberland frame'}
 ];
-V.forEach(function(v){v.key=sig(v.code);v.url=BASE+v.code+'?k='+v.key;v.used=false});
+V.forEach(function(v){v.key=sig(v.code);v.url=BASE+v.code+'&k='+v.key;v.used=false});
 var W=[
  {w:'W-GU-A81F20',brand:'GUESS',model:'GU50098 col. 001',ecg:true,sold:true},
  {w:'W-GU-B77C41',brand:'GUESS',model:'GU50125 col. 052',ecg:true,sold:true},

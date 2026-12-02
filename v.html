@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Your voucher</title>
+<style>
+:root{--bg:#f3f5f8;--card:#fff;--fg:#14213d;--mute:#5b6679;--acc:#0f766e;--soft:#e8f1f0;--bad:#b42318;--badbg:#fde8e6}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1420;--card:#172033;--fg:#e8edf6;--mute:#9aa6bb;--acc:#2dd4bf;--soft:#16302f;--bad:#f87171;--badbg:#3a1a18;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,sans-serif;padding:16px}
+.c{max-width:420px;margin:0 auto;background:var(--card);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.b{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem;color:var(--acc)}
+.cp{background:var(--soft);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.big{font-size:1.6rem;font-weight:700}.m{font-family:ui-monospace,Menlo,monospace;font-size:1.05rem}.s{color:var(--mute);font-size:.9rem;margin:0}
+.bad{background:var(--badbg);color:var(--bad);padding:12px;border-radius:10px}
+</style></head><body><div class="c" id="c"></div>
+<script>
+var ALPHA='23456789ABCDEFGHJKMNPQRSTUVWXYZ';
+function sig(code){var h=2166136261;var s='ecg-secret|'+code;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}var o='';for(var j=0;j<8;j++){o+=ALPHA[h%ALPHA.length];h=Math.floor(h/ALPHA.length)+Math.imul(h,31)>>>0}return o}
+var OFFER={GU:['GUESS','20% off','20% off one GUESS frame'],TB:['Timberland','15% off','15% off one Timberland frame']};
+var BRAND={'K7QM-4XPD-9TWA':'GU','R2HN-8CVB-5LEY':'GU','T9ZF-3MJU-6KRC':'TB','M4DX-7NHB-2VQS':'GU','F8JW-5TCK-3GPE':'TB','Y3LA-9RZM-6BUN':'TB'};
+var p=new URLSearchParams(location.search),code=(p.get('c')||'').toUpperCase(),k=(p.get('k')||'').toUpperCase(),el=document.getElementById('c');
+var o=BRAND[code]&&sig(code)===k?OFFER[BRAND[code]]:null;
+el.innerHTML=o?'<div class="b">ECG Eyewear</div><h2 style="margin:0">Your voucher</h2><div class="cp"><span class="b">'+o[0]+'</span><span class="big">'+o[1]+'</span><span>'+o[2]+'</span><span class="m">'+code+'</span><p class="s">Valid until 31 Jan 2027</p></div><p class="s">Show this page to the store with your glasses.</p>':'<div class="bad">This voucher link is not valid.</div>';
+</script></body></html>
