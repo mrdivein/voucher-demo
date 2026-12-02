@@ -55,7 +55,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 <script>
 (function(){
 var ALPHA='23456789ABCDEFGHJKMNPQRSTUVWXYZ';
-function sig(code){var h=2166136261;var s='ecg-secret|'+code;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}var o='';for(var j=0;j<8;j++){o+=ALPHA[h%ALPHA.length];h=Math.floor(h/ALPHA.length)+Math.imul(h,31)>>>0}return o}
+function sig(code){var h=2166136261;var s='demo-secret|'+code;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}var o='';for(var j=0;j<8;j++){o+=ALPHA[h%ALPHA.length];h=Math.floor(h/ALPHA.length)+Math.imul(h,31)>>>0}return o}
 var BASE='https://mrdivein.github.io/voucher-demo/v.html?c=';
 var V=[
  {code:'K7QM-4XPD-9TWA',brand:'GUESS',offer:'20% off one GUESS frame'},
@@ -74,7 +74,7 @@ var W=[
  {w:'W-TF-D42E18',brand:'TOM FORD',model:'FT5911 col. 001',ecg:true,sold:true},
  {w:'W-GU-E55A03',brand:'GUESS',model:'GU50077 col. 020',ecg:true,sold:false}
 ];
-W.forEach(function(x){x.link='https://vietcheck.example/w/'+x.w});
+W.forEach(function(x){x.link='https://warranty.example/w/'+x.w});
 var S={v:null,verr:'',w:null,werr:'',res:null,recs:[]};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function $(i){return document.getElementById(i)}

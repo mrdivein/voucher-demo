@@ -11,10 +11,10 @@
 </style></head><body><div class="c" id="c"></div>
 <script>
 var ALPHA='23456789ABCDEFGHJKMNPQRSTUVWXYZ';
-function sig(code){var h=2166136261;var s='ecg-secret|'+code;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}var o='';for(var j=0;j<8;j++){o+=ALPHA[h%ALPHA.length];h=Math.floor(h/ALPHA.length)+Math.imul(h,31)>>>0}return o}
+function sig(code){var h=2166136261;var s='demo-secret|'+code;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}var o='';for(var j=0;j<8;j++){o+=ALPHA[h%ALPHA.length];h=Math.floor(h/ALPHA.length)+Math.imul(h,31)>>>0}return o}
 var OFFER={GU:['GUESS','20% off','20% off one GUESS frame'],TB:['Timberland','15% off','15% off one Timberland frame']};
 var BRAND={'K7QM-4XPD-9TWA':'GU','R2HN-8CVB-5LEY':'GU','T9ZF-3MJU-6KRC':'TB','M4DX-7NHB-2VQS':'GU','F8JW-5TCK-3GPE':'TB','Y3LA-9RZM-6BUN':'TB'};
 var p=new URLSearchParams(location.search),code=(p.get('c')||'').toUpperCase(),k=(p.get('k')||'').toUpperCase(),el=document.getElementById('c');
 var o=BRAND[code]&&sig(code)===k?OFFER[BRAND[code]]:null;
-el.innerHTML=o?'<div class="b">ECG Eyewear</div><h2 style="margin:0">Your voucher</h2><div class="cp"><span class="b">'+o[0]+'</span><span class="big">'+o[1]+'</span><span>'+o[2]+'</span><span class="m">'+code+'</span><p class="s">Valid until 31 Jan 2027</p></div><p class="s">Show this page to the store with your glasses.</p>':'<div class="bad">This voucher link is not valid.</div>';
+el.innerHTML=o?'<div class="b">Eyewear</div><h2 style="margin:0">Your voucher</h2><div class="cp"><span class="b">'+o[0]+'</span><span class="big">'+o[1]+'</span><span>'+o[2]+'</span><span class="m">'+code+'</span><p class="s">Valid until 31 Jan 2027</p></div><p class="s">Show this page to the store with your glasses.</p>':'<div class="bad">This voucher link is not valid.</div>';
 </script></body></html>
