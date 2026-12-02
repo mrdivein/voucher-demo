@@ -7,8 +7,11 @@
 .b{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem;color:var(--acc)}
 .cp{background:var(--soft);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:6px}
 .big{font-size:1.6rem;font-weight:700}.m{font-family:ui-monospace,Menlo,monospace;font-size:1.05rem}.s{color:var(--mute);font-size:.9rem;margin:0}
+.card2{border-top:1px solid #d9dfe8;padding-top:12px;display:flex;flex-direction:column;gap:10px}.btn{font:inherit;font-weight:600;border:0;border-radius:10px;padding:13px 16px;background:var(--acc);color:#fff;width:100%}.btn.g{background:transparent;color:var(--fg);border:1px solid #9aa6bb}input{font:inherit;padding:12px;border:1px solid #9aa6bb;border-radius:10px;background:var(--bg);color:var(--fg);width:100%;min-width:0}.row{display:flex;gap:8px}.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tile{border:1px solid #9aa6bb;background:var(--bg);color:var(--fg);border-radius:10px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.78rem;font:inherit;cursor:pointer}.qrb{background:#fff;padding:4px;border-radius:6px;line-height:0}.qrb img,.qrb canvas{width:100%!important;height:auto!important;max-width:92px}.ok{background:#e3f5e9;color:#15803d;padding:12px;border-radius:10px;font-weight:500}.mono{font-family:ui-monospace,Menlo,monospace;font-size:.85rem;overflow-wrap:anywhere}.kv{background:var(--soft);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}.hid{display:none}
 .bad{background:var(--badbg);color:var(--bad);padding:12px;border-radius:10px}
 </style></head><body><div class="c" id="c"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
 <script>
 var ALPHA='23456789ABCDEFGHJKMNPQRSTUVWXYZ';
 function sig(code){var h=2166136261;var s='demo-secret|'+code;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}var o='';for(var j=0;j<8;j++){o+=ALPHA[h%ALPHA.length];h=Math.floor(h/ALPHA.length)+Math.imul(h,31)>>>0}return o}
@@ -17,4 +20,38 @@ var BRAND={'K7QM-4XPD-9TWA':'GU','R2HN-8CVB-5LEY':'GU','T9ZF-3MJU-6KRC':'TB','M4
 var p=new URLSearchParams(location.search),code=(p.get('c')||'').toUpperCase(),k=(p.get('k')||'').toUpperCase(),el=document.getElementById('c');
 var o=BRAND[code]&&sig(code)===k?OFFER[BRAND[code]]:null;
 el.innerHTML=o?'<div class="b">Eyewear</div><h2 style="margin:0">Your voucher</h2><div class="cp"><span class="b">'+o[0]+'</span><span class="big">'+o[1]+'</span><span>'+o[2]+'</span><span class="m">'+code+'</span><p class="s">Valid until 31 Jan 2027</p></div><p class="s">Show this page to the store with your glasses.</p>':'<div class="bad">This voucher link is not valid.</div>';
+
+if(o){
+ var W=[['W-GU-A81F20','GUESS','GU50098 col. 001'],['W-GU-B77C41','GUESS','GU50125 col. 052'],['W-TB-C30D95','Timberland','TB1850 col. 002'],['W-TB-D14K88','Timberland','TB1861 col. 009'],['W-GU-E55A03','GUESS','GU50077 col. 020'],['W-TB-F62M31','Timberland','TB1873 col. 001']];
+ var sec=document.createElement('div');sec.className='card2';
+ sec.innerHTML='<div class="b">Store</div><h3 style="margin:0">Scan the warranty QR of the glasses</h3><div id="res"></div><div id="ui"><video id="vid" class="hid" playsinline muted style="width:100%;border-radius:10px;background:#000"></video><button class="btn" id="cam">Scan with camera</button><div class="row" style="margin-top:8px"><input id="win" placeholder="Or paste warranty link"><button class="btn g" id="wok" style="width:auto">OK</button></div><div class="tiles" style="margin-top:10px">'+W.map(function(x,i){return '<button class="tile" data-i="'+i+'"><span class="qrb" data-qr="https://warranty.example/w/'+x[0]+'"></span><span>'+x[1]+'</span></button>'}).join('')+'</div></div>';
+ el.appendChild(sec);
+ document.querySelectorAll('[data-qr]').forEach(function(e){new QRCode(e,{text:e.getAttribute('data-qr'),width:92,height:92,correctLevel:QRCode.CorrectLevel.M})});
+ var stream=null,timer=null;
+ function stop(){if(timer)clearInterval(timer);timer=null;if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}document.getElementById('vid').classList.add('hid')}
+ function save(txt){
+  var m=(txt||'').match(/W-[A-Z]{2}-[A-Z0-9]{6}/i),r=document.getElementById('res');
+  var x=m&&W.filter(function(a){return a[0]===m[0].toUpperCase()})[0];
+  if(!x){r.innerHTML='<div class="bad">Warranty QR not recognised.</div>';return}
+  stop();
+  r.innerHTML='<div class="ok">Saved</div><div class="kv" style="margin-top:8px"><span class="b">'+x[1]+' · '+x[2]+'</span><span class="mono">'+x[0]+'</span><span class="mono">https://warranty.example/w/'+x[0]+'</span></div>';
+  document.getElementById('ui').classList.add('hid');
+ }
+ document.addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  if(b.dataset.i)save('https://warranty.example/w/'+W[+b.dataset.i][0]);
+  else if(b.id==='wok')save(document.getElementById('win').value);
+  else if(b.id==='cam'){
+   if(!navigator.mediaDevices){return}
+   navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}}).then(function(st){
+    stream=st;var v=document.getElementById('vid');v.srcObject=st;v.classList.remove('hid');v.play();
+    var det=window.BarcodeDetector?new BarcodeDetector({formats:['qr_code']}):null,cv=document.createElement('canvas'),cx=cv.getContext('2d');
+    timer=setInterval(function(){if(!v.videoWidth)return;
+     if(det)det.detect(v).then(function(r){if(r.length)save(r[0].rawValue)}).catch(function(){});
+     else if(window.jsQR){cv.width=v.videoWidth;cv.height=v.videoHeight;cx.drawImage(v,0,0);var d=cx.getImageData(0,0,cv.width,cv.height),q=jsQR(d.data,d.width,d.height);if(q)save(q.data)}
+    },300);
+   }).catch(function(){document.getElementById('res').innerHTML='<div class="bad">Camera not available.</div>'});
+  }
+ });
+}
 </script></body></html>
