@@ -36,7 +36,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 .li:first-child{border-top:0}
 .empty{color:var(--mute)}
 .file{font-size:.85rem;color:var(--mute)}
-</style></head><body>
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tiles .lbl{grid-column:1/-1}.tile{border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:10px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.78rem}.qrb{background:#fff;padding:4px;border-radius:6px;line-height:0}.qrb img,.qrb canvas{width:100%!important;height:auto!important;max-width:92px}</style></head><body>
 
 <div class="app">
   <div class="card" id="cam" hidden><video id="vid" playsinline muted style="width:100%;border-radius:10px;background:#000"></video><button class="btn ghost" id="camstop">Close camera</button></div>
@@ -51,6 +51,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
   </section>
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
 <script>
 (function(){
@@ -94,7 +95,7 @@ function r1(){
  var h='<h2><span class="n'+(done?' done':'')+'">'+(done?'✓':'1')+'</span>Customer voucher</h2>';
  if(done){h+='<div class="kv"><span class="lbl">'+S.v.brand+'</span><span class="mono">'+S.v.code+'</span><span>'+esc(S.v.offer)+'</span></div><button class="btn ghost" id="r1">Change voucher</button>'}
  else{h+='<div class="row"><input id="vin" aria-label="Voucher link or code" placeholder="Scan or paste voucher link" value=""><button class="btn sm" id="vok">OK</button><button class="btn sm ghost" data-cam="v">Scan</button></div>'+
- '<div class="chips"><span class="lbl" style="width:100%">Sample QR</span>'+V.map(function(v,i){return '<button class="chip" data-v="'+i+'">'+v.brand+' '+v.code.slice(0,4)+'</button>'}).join('')+'<button class="chip" data-v="x">Altered code</button></div>';
+ '<div class="tiles"><span class="lbl" style="width:100%">Sample vouchers</span>'+V.map(function(v,i){return '<button class="tile" data-v="'+i+'"><span class="qrb" data-qr="'+esc(v.url)+'"></span><span>'+v.brand+'</span></button>'}).join('')+'</div>';
  if(S.verr)h+='<div class="msg bad">'+esc(S.verr)+'</div>'}
  $('s1').innerHTML=h;
 }
@@ -104,7 +105,7 @@ function r2(){
  if(!enabled)h+='<div class="empty">Scan the voucher first.</div>';
  else if(done){h+='<div class="kv"><span class="lbl">'+S.w.brand+' · '+esc(S.w.model)+'</span><span class="mono">'+S.w.w+'</span><span class="mono">'+esc(S.w.link)+'</span></div><div class="msg ok">Saved</div><button class="btn" id="next">Next customer</button>'}
  else{h+='<div class="row"><input id="win" aria-label="Warranty QR link or code" placeholder="Scan or paste warranty QR"><button class="btn sm" id="wok">OK</button><button class="btn sm ghost" data-cam="w">Scan</button></div>'+
- '<div class="chips"><span class="lbl" style="width:100%">Sample QR</span>'+W.map(function(x,i){return '<button class="chip" data-w="'+i+'">'+x.w.slice(2)+'</button>'}).join('')+'</div>';
+ '<div class="tiles"><span class="lbl" style="width:100%">Sample warranty QR</span>'+W.map(function(x,i){return '<button class="tile" data-w="'+i+'"><span class="qrb" data-qr="'+esc(x.link)+'"></span><span>'+x.brand+'</span></button>'}).join('')+'</div>';
  if(S.werr)h+='<div class="msg bad">'+esc(S.werr)+'</div>'}
  $('s2').innerHTML=h;
 }
@@ -112,7 +113,8 @@ function rl(){
  if(!S.recs.length){$('list').innerHTML='<div class="empty">None yet.</div>';return}
  $('list').innerHTML=S.recs.map(function(r){return '<div class="li"><span><b>'+r.brand+'</b> · <span class="mono">'+r.code+'</span> <span class="pill ok">Saved</span></span><span class="mono">'+r.w+' · '+r.time+'</span></div>'}).join('');
 }
-function render(){r1();r2();rl()}
+function qrFill(){if(!window.QRCode)return;document.querySelectorAll('[data-qr]').forEach(function(e){if(e.firstChild)return;new QRCode(e,{text:e.getAttribute('data-qr'),width:92,height:92,correctLevel:QRCode.CorrectLevel.M})})}
+function render(){r1();r2();rl();qrFill()}
 function tryV(t){var v=parseVoucher(t);if(v){S.v=v;S.verr='';S.w=null;S.res=null}else S.verr='Voucher link is not valid. Ask the customer to open the QR from the voucher card.';render()}
 function tryW(t){var x=parseWarranty(t);if(x){S.w=x;S.werr='';var d=new Date();S.recs.unshift({code:S.v.code,brand:S.v.brand,w:x.w,link:x.link,time:d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})})}else S.werr='Warranty QR not recognised.';render()}
 document.addEventListener('click',function(e){
